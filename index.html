@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>music api</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="ui">
+        <h1 id="title">musicapi</h1>
+
+        <div id="albums" class="glass">
+
+            <h2>Available Albums</h2>
+
+            <div class="album liquid-glass" onclick="toggleAlbum(this)">
+                <div class="albumbg">
+                    <div class="blob blob-1" id="ab1"></div>
+                    <div class="blob blob-2" id="ab2"></div>
+                    <div class="blob blob-3" id="ab3"></div>
+                    <div class="blob blob-4" id="ab4"></div>
+                </div>
+                <div class="albumheader">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/0/09/Yes-close.jpg" alt="album art" class="albumcover">
+                    <div class="albuminfo">
+                        <h3>Close to the Edge</h3>
+                        <p>Yes</p>
+                    </div>
+                    <span class="chevron">▼</span>
+                </div>
+                
+                <div class="songs">
+                    <div class="song">
+                        <span class="playicon">▶</span>
+                        <p>Close to the Edge</p>
+                        <span class="duration">18:42</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="source.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box;
+}
+
+body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  background: #2e2c2b;
+}
+
+#aura { position: fixed; inset: -50%; }
+
+#albumbg { position: fixed; inset: -50%; }
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.75;
+}
+
+.blob-1 { width: 55vw; height: 55vw; top: 5%;  left: 5%;  animation: drift1 10s ease-in-out infinite; }
+.blob-2 { width: 45vw; height: 45vw; top: 30%; left: 45%; animation: drift2 15s ease-in-out infinite; }
+.blob-3 { width: 50vw; height: 50vw; top: 50%; left: 15%; animation: drift3 18s ease-in-out infinite; }
+.blob-4 { width: 40vw; height: 40vw; top: 10%; left: 55%; animation: drift4 12s ease-in-out infinite; }
+
+@keyframes drift1 {
+  0%,100% { transform: translate(0, 0) scale(1);     }
+  33%      { transform: translate(6vw, 8vh) scale(1.1); }
+  66%      { transform: translate(-4vw, 5vh) scale(0.95); }
+}
+@keyframes drift2 {
+  0%,100% { transform: translate(0, 0) scale(1);        }
+  40%      { transform: translate(-8vw, -6vh) scale(1.15); }
+  70%      { transform: translate(5vw, 10vh) scale(0.9); }
+}
+@keyframes drift3 {
+  0%,100% { transform: translate(0, 0) scale(1);      }
+  30%      { transform: translate(7vw, -9vh) scale(1.05); }
+  65%      { transform: translate(-3vw, -4vh) scale(1.1); }
+}
+@keyframes drift4 {
+  0%,100% { transform: translate(0, 0) scale(1);       }
+  45%      { transform: translate(-6vw, 7vh) scale(1.2); }
+  75%      { transform: translate(4vw, -5vh) scale(0.95); }
+}
+
+#ui{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 98vw;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  color: rgb(255, 237, 216);
+}
+
+#title{
+  font-size: 2.5rem;
+  text-align: center;
+  margin: 0.5em;
+  align-self: flex-start;
+  justify-self: flex-start;
+}
+
+#albums{
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  padding: 1em;
+}
+
+#albums h2{
+  font-size: 1.5rem;
+  margin: 0.5em;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.album{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5em;
+  width: 100%;
+  color: rgb(255, 237, 216);
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 1;
+  background-color: #143f10;
+  height: auto;
+}
+
+.albumheader{
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  z-index: 1;
+}
+
+.albuminfo{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+.songs{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  z-index: 1;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 1s ease;
+}
+
+.album.open .songs{
+  max-height: 400px;
+}
+
+.song{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  padding: .75em;
+  margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.song p{
+  margin: 0;
+}
+
+.albumcover{
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  margin-right: 1em;
+}
+
+.chevron{
+  font-size: 1.5rem;
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.album:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.playicon{
+  font-size: 1.2rem;
+  margin-right: 0.5em;
+}
+
+.duration{
+  margin-left: auto;
+}
+
+.album.open .chevron {
+  transform: rotate(180deg);
+}
+
+.glass{
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  border-radius: 30px;
+}
+
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+
+  border: 1px solid rgba(255,255,255,0.28);
+
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,0.65),
+    inset 0 -1px 0 rgba(255,255,255,0.08),
+    inset 1px 0 0 rgba(255,255,255,0.12),
+    inset -1px 0 0 rgba(255,255,255,0.12),
+    0 16px 48px rgba(0,0,0,0.35);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    175deg,
+    rgba(255,255,255,0.40) 0%,
+    rgba(255,255,255,0.08) 20%,
+    transparent 50%
+  );
+  z-index: 1;
+} 
