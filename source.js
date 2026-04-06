@@ -189,6 +189,10 @@ function deleteSong() {
     });
 }
 
+
+
+
+
 const albums = [
     {
       colors: ['#0a4a7a', '#1ab8d4', '#0d2a4a', '#06c4e8'],
@@ -217,7 +221,7 @@ let current = 0;
 const blobs   = [1,2,3,4].map(n => document.getElementById('ab' + n));
 
 /* ─── APPLY PALETTE ─────────────────────────────────────────────────── */
-function applyAlbum(index) {
+function applyAlbumColors(index) {
 const album  = albums[index];
 
 /* Update blobs */
@@ -232,4 +236,4 @@ function toggleAlbum(card) {
 }
 
   /* Init */
-  applyAlbum(3);
+  applyAlbumColors(3);
