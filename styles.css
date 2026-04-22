@@ -17,7 +17,11 @@ body{
 
 #aura { position: fixed; inset: -50%; }
 
-#albumbg { position: fixed; inset: -50%; }
+.albumbg {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+}
 
 .blob {
   position: absolute;
@@ -72,6 +76,26 @@ body{
   justify-self: flex-start;
 }
 
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+
+  border: 1px solid rgba(255,255,255,0.28);
+
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,0.65),
+    inset 0 -1px 0 rgba(255,255,255,0.08),
+    inset 1px 0 0 rgba(255,255,255,0.12),
+    inset -1px 0 0 rgba(255,255,255,0.12),
+    0 16px 48px rgba(0,0,0,0.35);
+}
+
 #albums{
   display: flex;
   flex-direction: column;
@@ -83,6 +107,13 @@ body{
   padding: 1em;
 }
 
+.albums-list{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
 #albums h2{
   font-size: 1.5rem;
   margin: 0.5em;
@@ -91,6 +122,7 @@ body{
 }
 
 .album{
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -104,18 +136,68 @@ body{
   height: auto;
 }
 
+.album > * {
+  position: relative;
+  z-index: 1;
+}
+
 .albumheader{
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: center;
+  gap: 0.75em;
   z-index: 1;
+  height: 120px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+.albumheader:hover {
+  opacity: 0.9;
 }
 
 .albuminfo{
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: flex-start;
   align-items: flex-start;
+  min-width: 0;
+  gap: 0.15em;
+}
+
+.albumtitle,
+.albumartist,
+.albumyear,
+.songtitle{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.albumtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.albumartist,
+.albumyear {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.albumtitle,
+.albumartist,
+.albumyear{
+  margin: 0;
+}
+
+.albummeta{
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
 }
 
 .songs{
@@ -152,6 +234,7 @@ body{
 .albumcover{
   width: 120px;
   height: 120px;
+  object-fit: cover;
   border-radius: 8px;
   margin-right: 1em;
 }
@@ -160,6 +243,58 @@ body{
   font-size: 1.5rem;
   margin-left: auto;
   transition: transform 0.3s ease;
+}
+
+.delete-btn {
+  margin-left: 0.5em;
+  padding: 0.5em 0.75em;
+  background: rgba(255, 67, 54, 0.2);
+  border: 1px solid rgba(255, 67, 54, 0.5);
+  border-radius: 8px;
+  color: #ff4336;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 67, 54, 0.3);
+  border-color: rgba(255, 67, 54, 0.8);
+  box-shadow: 0 4px 12px rgba(255, 67, 54, 0.2);
+}
+
+.delete-btn:active {
+  background: rgba(255, 67, 54, 0.4);
+}
+
+.edit-btn {
+  margin-left: 0.5em;
+  padding: 0.5em 0.75em;
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.5);
+  border-radius: 8px;
+  color: #4caf50;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+}
+
+.edit-btn:hover {
+  background: rgba(76, 175, 80, 0.3);
+  border-color: rgba(76, 175, 80, 0.8);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+.edit-btn:active {
+  background: rgba(76, 175, 80, 0.4);
 }
 
 .album:hover{
@@ -187,26 +322,6 @@ body{
   border-radius: 30px;
 }
 
-.liquid-glass {
-  position: relative;
-  overflow: hidden;
-  border-radius: 28px;
-
-  background: rgba(255,255,255,0.08);
-
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-
-  border: 1px solid rgba(255,255,255,0.28);
-
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,0.65),
-    inset 0 -1px 0 rgba(255,255,255,0.08),
-    inset 1px 0 0 rgba(255,255,255,0.12),
-    inset -1px 0 0 rgba(255,255,255,0.12),
-    0 16px 48px rgba(0,0,0,0.35);
-}
-
 .liquid-glass::before {
   content: '';
   position: absolute; inset: 0;
@@ -220,3 +335,299 @@ body{
   );
   z-index: 1;
 } 
+
+.status-message {
+  margin: 0.5em 0;
+  padding: 0.75em 1em;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+}
+
+@media (max-width: 700px) {
+  .album {
+    padding: 1em;
+  }
+
+  .albumheader {
+    align-items: center;
+    height: 84px;
+    cursor: pointer;
+  }
+
+  .albumcover {
+    width: 84px;
+    height: 84px;
+    margin-right: 0.5em;
+  }
+
+  .song {
+    margin-top: 0.9rem;
+    padding: 0.65em;
+  }
+}
+
+.add-album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  padding: 2em;
+  min-height: auto;
+  background-color: transparent;
+}
+
+.add-album-card h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: rgb(255, 237, 216);
+}
+
+.album-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgb(255, 237, 216);
+}
+
+.form-group input {
+  padding: 0.75em 1em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  color: rgb(255, 237, 216);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 237, 216, 0.6);
+}
+
+.submit-btn {
+  padding: 0.9em 1.5em;
+  background: rgba(26, 184, 212, 0.2);
+  border: 1px solid rgba(26, 184, 212, 0.6);
+  border-radius: 8px;
+  color: #1ab8d4;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5em;
+}
+
+.submit-btn:hover {
+  background: rgba(26, 184, 212, 0.3);
+  border-color: rgba(26, 184, 212, 0.9);
+  box-shadow: 0 4px 12px rgba(26, 184, 212, 0.25);
+}
+
+.submit-btn:active {
+  background: rgba(26, 184, 212, 0.4);
+}
+
+.add-song-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75em;
+  padding: .75em;
+  margin-top: 1.5rem;
+  background: rgba(26, 184, 212, 0.1);
+  border: 1px dashed rgba(26, 184, 212, 0.4);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.add-song-row:focus-within {
+  background: rgba(26, 184, 212, 0.15);
+  border-color: rgba(26, 184, 212, 0.7);
+}
+
+.song-title-input,
+.song-duration-input {
+  flex: 1;
+  padding: 0.6em 0.75em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  color: rgb(255, 237, 216);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.song-duration-input {
+  flex: 0.5;
+  min-width: 120px;
+}
+
+.song-title-input:focus,
+.song-duration-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(26, 184, 212, 0.6);
+  box-shadow: 0 0 8px rgba(26, 184, 212, 0.15);
+}
+
+.song-title-input::placeholder,
+.song-duration-input::placeholder {
+  color: rgba(255, 237, 216, 0.5);
+}
+
+.song-add-btn {
+  padding: 0.6em 1.2em;
+  background: rgba(26, 184, 212, 0.25);
+  border: 1px solid rgba(26, 184, 212, 0.6);
+  border-radius: 6px;
+  color: rgb(255, 237, 216);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.song-add-btn:hover {
+  background: rgba(26, 184, 212, 0.4);
+  border-color: rgba(26, 184, 212, 0.8);
+  box-shadow: 0 4px 12px rgba(26, 184, 212, 0.2);
+}
+
+.song-add-btn:active {
+  background: rgba(26, 184, 212, 0.5);
+}
+
+.empty-state {
+  opacity: 0.6;
+}
+
+.song-actions {
+  display: none;
+  gap: 0.5em;
+}
+
+.song:hover .song-actions {
+  display: flex;
+  align-items: center;
+}
+
+.song-edit-btn {
+  padding: 0.4em 0.6em;
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.5);
+  border-radius: 6px;
+  color: #4caf50;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+}
+
+.song-edit-btn:hover {
+  background: rgba(76, 175, 80, 0.3);
+  border-color: rgba(76, 175, 80, 0.8);
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.15);
+}
+
+.song.edit-mode {
+  background: rgba(76, 175, 80, 0.1);
+  padding: 0.75em;
+}
+
+.song.edit-mode .song-display-title,
+.song.edit-mode .song-display-duration,
+.song.edit-mode .playicon {
+  display: none;
+}
+
+.song-edit-title-input,
+.song-edit-duration-input {
+  padding: 0.6em 0.75em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  color: rgb(255, 237, 216);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.song-edit-title-input {
+  flex: 1;
+  min-width: 150px;
+}
+
+.song-edit-duration-input {
+  flex: 0.5;
+  min-width: 120px;
+}
+
+.song-edit-title-input:focus,
+.song-edit-duration-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(76, 175, 80, 0.6);
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.15);
+}
+
+.song-edit-actions {
+  display: flex;
+  gap: 0.5em;
+}
+
+.song-save-btn,
+.song-cancel-btn {
+  padding: 0.6em 0.8em;
+  border: 1px solid;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.song-save-btn {
+  background: rgba(76, 175, 80, 0.25);
+  border-color: rgba(76, 175, 80, 0.6);
+  color: rgb(255, 237, 216);
+}
+
+.song-save-btn:hover {
+  background: rgba(76, 175, 80, 0.4);
+  border-color: rgba(76, 175, 80, 0.8);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+.song-cancel-btn {
+  background: rgba(255, 67, 54, 0.2);
+  border-color: rgba(255, 67, 54, 0.5);
+  color: rgb(255, 237, 216);
+}
+
+.song-cancel-btn:hover {
+  background: rgba(255, 67, 54, 0.3);
+  border-color: rgba(255, 67, 54, 0.8);
+  box-shadow: 0 4px 12px rgba(255, 67, 54, 0.15);
+}
